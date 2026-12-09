@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudioAMV | استودیو ای ام وی</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #0b1020;
+      color: #f5f5f5;
+    }
+    header {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111a30;
+      border-bottom: 1px solid #263653;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #62d5ff; }
+    button, .link {
+      background: #168bd2;
+      color: white;
+      border: 0;
+      padding: 11px 17px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    main { max-width: 1050px; margin: auto; padding: 45px 20px; }
+    .hero { text-align: center; padding: 65px 10px; }
+    .hero h1 { font-size: 42px; color: #62d5ff; }
+    .hero p { color: #c4cde0; line-height: 2; }
+    .section-title { color: #62d5ff; margin-top: 45px; }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #151f36;
+      padding: 23px;
+      border: 1px solid #263653;
+      border-radius: 15px;
+    }
+    .card p { color: #c4cde0; line-height: 1.9; }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #9aa8c0;
+      border-top: 1px solid #263653;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">StudioAMV</div>
+  <button onclick="changeLanguage()" id="languageButton">English</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 id="welcome">به StudioAMV خوش آمدید</h1>
+    <p id="intro">اینجا دنیای برنامه‌ها، بازی‌ها و ایده‌های خلاقانه است.</p>
+  </section>
+
+  <h2 class="section-title" id="projectsTitle">پروژه‌های ما</h2>
+
+  <section class="projects">
+    <div class="card">
+      <h3>Net Ban | نت‌بان</h3>
+      <p id="netbanText">برنامه‌ای برای مشاهده و مدیریت مصرف اینترنت برنامه‌های گوشی.</p>
+      <a class="link" href="#" id="downloadButton">دانلود به‌زودی</a>
+    </div>
+
+    <div class="card">
+      <h3>Chess AMV</h3>
+      <p id="chessText">یک تجربه شطرنج سه‌بعدی ساخته‌شده توسط StudioAMV.</p>
+    </div>
+
+    <div class="card">
+      <h3>StudioAMV</h3>
+      <p id="studioText">خانه پروژه‌ها و محصولات ما.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="aboutTitle">درباره ما</h2>
+  <p id="aboutText">StudioAMV فضایی برای ساخت، یادگیری و توسعه نرم‌افزار و بازی است.</p>
+</main>
+
+<footer>
+  © 2026 StudioAMV | <span id="footerText">تمام حقوق محفوظ است.</span>
+</footer>
+
+<script>
+let english = false;
+
+function changeLanguage() {
+  english = !english;
+
+  document.documentElement.lang = english ? "en" : "fa";
+  document.documentElement.dir = english ? "ltr" : "rtl";
+
+  const texts = english ? {
+    languageButton: "فارسی",
+    welcome: "Welcome to StudioAMV",
+    intro: "A world of apps, games and creative ideas.",
+    projectsTitle: "Our Projects",
+    netbanText: "An app to monitor and manage mobile data usage.",
+    downloadButton: "Coming Soon",
+    chessText: "A 3D chess experience created by StudioAMV.",
+    studioText: "Home of our projects and products.",
+    aboutTitle: "About Us",
+    aboutText: "StudioAMV is a place for creating, learning and developing software and games.",
+    footerText: "All rights reserved."
+  } : {
+    languageButton: "English",
+    welcome: "به StudioAMV خوش آمدید",
+    intro: "اینجا دنیای برنامه‌ها، بازی‌ها و ایده‌های خلاقانه است.",
+    projectsTitle: "پروژه‌های ما",
+    netbanText: "برنامه‌ای برای مشاهده و مدیریت مصرف اینترنت برنامه‌های گوشی.",
+    downloadButton: "دانلود به‌زودی",
+    chessText: "یک تجربه شطرنج سه‌بعدی ساخته‌شده توسط StudioAMV.",
+    studioText: "خانه پروژه‌ها و محصولات ما.",
+    aboutTitle: "درباره ما",
+    aboutText: "StudioAMV فضایی برای ساخت، یادگیری و توسعه نرم‌افزار و بازی است.",
+    footerText: "تمام حقوق محفوظ است."
+  };
+
+  for (const id in texts) {
+    document.getElementById(id).textContent = texts[id];
+  }
+}
+</script>
+
+</body>
+</html>
